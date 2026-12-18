@@ -24,7 +24,11 @@ jobs:
         run: pip install -U yt-dlp
 
       - name: Run script
-        run: python update.py
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          echo "$YT_COOKIES" > cookies.txt
+          python update.py
 
       - name: Commit and push updated M3U
         run: |
